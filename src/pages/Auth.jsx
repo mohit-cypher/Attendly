@@ -48,6 +48,8 @@ export function Login() {
     if (mode === "in") {
       const id = email.trim(); const { error } = await supabase.auth.signInWithPassword({ email: id.includes("@") ? id : id.toLowerCase() + "@staff.attendly.app", password: pw });
       if (error) setErr(/invalid login/i.test(error.message) ? "That email and password do not match. Check them and try again." : /api key/i.test(error.message) ? "The app's Supabase key is wrong. Check VITE_SUPABASE_ANON_KEY." : error.message);
+    } else if (!email.includes("@")) {
+      setInfo("Staff who sign in with an Employee ID have no email on file. Ask your admin to reset your password: they open your profile, tap Reset password and give you a new temporary password.");
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
       if (error) setErr(/rate/i.test(error.message) ? "Too many emails were sent. Wait a few minutes, or ask your admin to reset your password." : error.message);
@@ -56,9 +58,9 @@ export function Login() {
     setBusy(false);
   };
   return (
-    <Split title={mode === "in" ? "Welcome back" : "Reset your password"} sub={mode === "in" ? "Sign in to continue." : "Enter your work email and we will send you a link."}>
+    <Split title={mode === "in" ? "Welcome back" : "Reset your password"} sub={mode === "in" ? "Sign in to continue." : "Enter your email and we will send you a link. No email on file? Enter your Employee ID to see what to do."}>
       <form onSubmit={submit} className="stack">
-        <Field label={mode === "in" ? "Email or Employee ID" : "Email"}><input type={mode === "in" ? "text" : "email"} autoComplete="username" autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={mode === "in" ? "you@company.com or ATD-007" : "you@company.com"} autoFocus /></Field>
+        <Field label="Email or Employee ID"><input type="text" autoComplete="username" autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com or ATD-007" autoFocus /></Field>
         {mode === "in" && <Field label="Password"><div className="pw"><input type={show ? "text" : "password"} autoComplete="current-password" required value={pw} onChange={(e) => setPw(e.target.value)} /><button type="button" className="icon-btn" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"}><Icon n="eye" s={17} /></button></div></Field>}
         {err && <div className="alert bad" role="alert"><Icon n="alert" /><p>{err}</p></div>}
         {info && <div className="alert good" role="status"><Icon n="check" /><p>{info}</p></div>}

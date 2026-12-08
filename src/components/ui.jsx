@@ -110,14 +110,16 @@ export function Field({ label, hint, error, children, className = "" }) {
 }
 
 export function Modal({ title, sub, onClose, children, foot, wide, drawer }) {
-  const ref = useRef();
+  const ref = useRef(), closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
-    const k = (e) => e.key === "Escape" && onClose?.();
+    const k = (e) => e.key === "Escape" && closeRef.current?.();
     document.addEventListener("keydown", k);
-    const prev = document.activeElement; ref.current?.focus();
+    const prev = document.activeElement;
+    if (!ref.current?.contains(document.activeElement)) ref.current?.focus();
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", k); document.body.style.overflow = ""; prev?.focus?.(); };
-  }, [onClose]);
+  }, []);
   return (
     <div className="scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
       <div className={"modal" + (wide ? " wide" : "") + (drawer ? " drawer" : "")} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
