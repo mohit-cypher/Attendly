@@ -1,54 +1,20 @@
 # Attendly
 
-**A Modern Attendance Management Platform**
+Staff attendance app: React + Vite, Supabase (database, auth, edge functions), Cloudflare Pages. Installable as a phone app (PWA).
 
-Attendly is a fresh, modern attendance management application designed to simplify and streamline the way attendance is recorded, managed, and monitored.
+## Run on your computer
+1. Install Node 20+. In this folder run `npm install`.
+2. Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (the publishable key, never the service_role key).
+3. `npm run dev` and open the address shown.
 
-Built with a focus on usability, reliability, scalability, and clean architecture, Attendly aims to provide a professional digital solution for efficient attendance management.
+## Database (already applied to your project)
+`supabase/migrations/001`, `002`, `003` run in order. The two edge functions in `supabase/functions` (`mark-attendance`, `admin-actions`) are already deployed; redeploy with `supabase functions deploy <name>` only if you change them.
 
-## ✨ Vision
+## Deploy on Cloudflare Pages
+Connect the GitHub repo. Build command `npm run build`, output folder `dist`, environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+Then in Supabase, Authentication, URL Configuration: set Site URL to your Cloudflare address.
 
-To build a reliable, intuitive, and scalable attendance management platform that makes attendance tracking simpler, smarter, and more accessible.
-
-## 🚀 Key Objectives
-
-- Simplify attendance recording and management.
-- Provide an intuitive and user-friendly interface.
-- Maintain accurate and organized attendance records.
-- Offer meaningful attendance insights and reports.
-- Build a scalable foundation for future enhancements.
-
-## 🛠️ Technology Stack
-
-The technology stack and architecture will be documented as development progresses.
-
-## 📸 Screenshots
-
-Screenshots will be added as the application develops.
-
-## 🗺️ Development Roadmap
-
-- [ ] Project initialization and architecture
-- [ ] Modern UI/UX implementation
-- [ ] User authentication and authorization
-- [ ] Attendance management functionality
-- [ ] Dashboard and analytics
-- [ ] Attendance reports and exports
-- [ ] Testing and optimization
-- [ ] Production deployment
-
-## 🔮 Future Vision
-
-Attendly is envisioned as an evolving platform, with potential enhancements including intelligent attendance analytics, automation, advanced reporting, and AI-powered capabilities.
-
-## 🤝 Contributions
-
-Suggestions, feedback, and contributions are welcome as the project evolves.
-
-## 📄 License
-
-License information will be added.
-
----
-
-**Attendly — Attendance Management, Simplified.**
+## Notes
+- Employees get a temporary password and a 6-digit PIN when you add them; both are shown once.
+- Holidays: Leave and holidays, Holidays tab, Import CSV or Excel (template included).
+- Turn on two-step sign-in for admins in Settings.
